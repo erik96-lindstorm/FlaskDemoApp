@@ -6,8 +6,9 @@ param planTier string = 'P1v2'
 param webappName string = 'python-demoapp'
 param webappImage string = 'ghcr.io/benc-uk/python-demoapp:latest'
 param weatherKey string = ''
+param releaseInfo string = 'Released on ${utcNow('f')}'
 
-resource appServicePlan 'Microsoft.Web/serverFarms@2020-06-01' = {
+resource appServicePlan 'Microsoft.Web/serverfarms@2020-10-01' = {
   name: planName
   location: location
   kind: 'linux'
@@ -19,7 +20,7 @@ resource appServicePlan 'Microsoft.Web/serverFarms@2020-06-01' = {
   }
 }
 
-resource webApp 'Microsoft.Web/sites@2018-11-01' = {
+resource webApp 'Microsoft.Web/sites@2020-10-01' = {
   name: webappName
   location: location
   properties: {
